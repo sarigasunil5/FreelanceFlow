@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Projects | FreelanceFlow</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f7f4ff;
+            color: #30294b;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(120deg, #8065e8, #b18ce8, #f5a2a2);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 15px;
+        }
+
+        header h4 {
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            padding: 16px;
+            background: white;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #514477;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #8065e8;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 40px auto;
+        }
+
+        /* ACCOUNT DETAILS */
+
+        .account-card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(60,40,100,0.07);
+            margin-bottom: 30px;
+        }
+
+        .account-card h2 {
+            color: #7657d5;
+            margin-bottom: 20px;
+        }
+
+        .account-details p {
+            font-size: 16px;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .account-details strong {
+            color: #514477;
+        }
+
+        .role-label {
+            display: inline-block;
+            background: #eee8ff;
+            color: #6849cc;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* PROJECT SECTION */
+
+        .project-section {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(60,40,100,0.07);
+        }
+
+        .project-section h2 {
+            color: #7657d5;
+            margin-bottom: 10px;
+            font-size: 27px;
+        }
+
+        .section-description {
+            color: #786c91;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th {
+            background: #8065e8;
+            color: white;
+            padding: 17px 15px;
+            text-align: left;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #eee9f8;
+            font-size: 15px;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: #fcfaff;
+        }
+
+        /* PROJECT PHOTO */
+
+        .photo {
+            width: 70px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 9px;
+        }
+
+        /* STATUS BADGES */
+
+        .status {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #fff0d9;
+            color: #9a6415;
+        }
+
+        .in-progress {
+            background: #e8e1ff;
+            color: #6849cc;
+        }
+
+        .completed {
+            background: #e4f8e9;
+            color: #23733b;
+        }
+
+        .on-hold {
+            background: #ffe6e6;
+            color: #b53c3c;
+        }
+
+        /* STATUS UPDATE */
+
+        .status-select {
+            padding: 10px;
+            border: 1px solid #d9cff5;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #514477;
+            background: #fff;
+            cursor: pointer;
+            outline: none;
+            width: 145px;
+        }
+
+        .status-select:focus {
+            border-color: #8065e8;
+        }
+
+        .update-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #8065e8;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .update-btn:hover {
+            background: #6248c4;
+        }
+
+        .update-btn:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        /* EMPTY MESSAGE */
+
+        .empty {
+            text-align: center;
+            padding: 50px 20px;
+            color: #786c91;
+        }
+
+        .empty h3 {
+            color: #7657d5;
+            margin-bottom: 12px;
+        }
+
+        .empty a {
+            display: inline-block;
+            margin-top: 18px;
+            color: #7657d5;
+            font-weight: bold;
+        }
+
+        /* MESSAGE */
+
+        .message {
+            margin-top: 20px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .success-message {
+            display: block;
+            background: #e4f8e9;
+            color: #23733b;
+        }
+
+        .error-message {
+            display: block;
+            background: #ffe6e6;
+            color: #b53c3c;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #29243b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 600px) {
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            nav {
+                gap: 18px;
+            }
+
+            .container {
+                width: 95%;
+                margin: 25px auto;
+            }
+
+            .account-card,
+            .project-section {
+                padding: 20px;
+            }
+
+            .project-section h2 {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>FreelanceFlow ✦</h1>
+
+        <p>Freelance Management System</p>
+
+        <h4>Your work. Your clients. Your flow.</h4>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="projects.html" class="active">Projects</a>
+
+        <a href="payment.html">Payment</a>
+
+        <a href="login.html" onclick="logout()">Logout</a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+
+        <!-- ACCOUNT DETAILS -->
+
+        <section class="account-card">
+
+            <h2>My Account Details</h2>
+
+            <div class="account-details">
+
+                <p>
+                    <strong>Full Name:</strong>
+                    <span id="fullName"></span>
+                </p>
+
+                <p>
+                    <strong>Username:</strong>
+                    <span id="username"></span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="email"></span>
+                </p>
+
+                <p>
+                    <strong>Account Type:</strong>
+                    <span id="accountType"></span>
+                </p>
+
+            </div>
+
+            <span class="role-label" id="roleLabel">USER ACCOUNT</span>
+
+        </section>
+
+
+        <!-- REGISTERED PROJECTS -->
+
+        <section class="project-section">
+
+            <h2>My Registered Projects</h2>
+
+            <p class="section-description">
+                View your registered projects and update their status
+                whenever there is a change in progress.
+            </p>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Project Name</th>
+                            <th>Project Email</th>
+                            <th>Role</th>
+                            <th>Current Status</th>
+                            <th>Update Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="projectTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div id="emptyMessage" class="empty" style="display:none;">
+
+                <h3>No Projects Found</h3>
+
+                <p>You have not registered any projects yet.</p>
+
+                <a href="reg1.html">Register a Project →</a>
+
+            </div>
+
+
+            <div id="message" class="message"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 FreelanceFlow. All Rights Reserved.</p>
+
+    </footer>
+
+
+
+<script>
+
+    // =====================================
+    // 1. CHECK LOGIN SESSION
+    // =====================================
+
+    const loggedIn = sessionStorage.getItem("loggedIn");
+
+    const userRole = sessionStorage.getItem("userRole");
+
+    const userEmail = (
+        sessionStorage.getItem("userEmail") || ""
+    ).trim().toLowerCase();
+
+    const username = sessionStorage.getItem("username") || "User";
+
+
+    if (
+        loggedIn !== "true" ||
+        !["user", "admin"].includes(userRole) ||
+        !userEmail
+    ) {
+
+        window.location.href = "login.html";
+
+        throw new Error("Please login first.");
+
+    }
+
+
+    // =====================================
+    // 2. GET REGISTERED USERS AND PROJECTS
+    // =====================================
+
+    const allUsers = JSON.parse(
+        localStorage.getItem("freelanceFlowUsers") || "[]"
+    );
+
+    const allProjects = JSON.parse(
+        localStorage.getItem("freelanceFlowRegistrations") || "[]"
+    );
+
+
+    // =====================================
+    // 3. SAFE DISPLAY FUNCTIONS
+    // =====================================
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+
+        });
+
+    }
+
+
+    function getOwnerEmail(project) {
+
+        return String(
+            project.ownerEmail ||
+            project.registeredBy ||
+            project.createdByEmail ||
+            project.userEmail ||
+            project.email ||
+            ""
+        ).trim().toLowerCase();
+
+    }
+
+
+    function getProjectStatus(project) {
+
+        return project.project_status || project.status || "Pending";
+
+    }
+
+
+    function getStatusClass(status) {
+
+        const normalized = String(status).toLowerCase();
+
+        if (normalized === "completed") return "completed";
+
+        if (normalized === "in progress") return "in-progress";
+
+        if (normalized === "on hold") return "on-hold";
+
+        return "pending";
+
+    }
+
+
+    function getStatusBadge(status) {
+
+        return `
+            <span class="status ${getStatusClass(status)}">
+                ${escapeHTML(status)}
+            </span>
+        `;
+
+    }
+
+
+    // =====================================
+    // 4. DISPLAY ACCOUNT DETAILS
+    // =====================================
+
+    const currentUser = allUsers.find(function(user) {
+
+        return String(user.email || "").trim().toLowerCase() === userEmail;
+
+    });
+
+
+    document.getElementById("fullName").textContent =
+        currentUser?.name || username;
+
+    document.getElementById("username").textContent =
+        currentUser?.username || username;
+
+    document.getElementById("email").textContent =
+        userEmail;
+
+    document.getElementById("accountType").textContent =
+        userRole === "admin" ? "Admin" : "User";
+
+
+    document.getElementById("roleLabel").textContent =
+        userRole === "admin" ? "ADMIN ACCOUNT" : "USER ACCOUNT";
+
+
+    // =====================================
+    // 5. GET PROJECTS BELONGING TO USER
+    // =====================================
+
+    function getVisibleProjects() {
+
+        // Admin can view all projects, but cannot update their status here.
+        if (userRole === "admin") {
+            return allProjects.map(function(project, index) {
+                return {
+                    project: project,
+                    index: index
+                };
+            });
+        }
+
+        // Normal users can only see their own projects.
+        return allProjects
+            .map(function(project, index) {
+                return {
+                    project: project,
+                    index: index
+                };
+            })
+            .filter(function(item) {
+
+                return getOwnerEmail(item.project) === userEmail;
+
+            });
+
+    }
+
+
+    // =====================================
+    // 6. DISPLAY PROJECTS
+    // =====================================
+
+    function displayProjects() {
+
+        const tableBody = document.getElementById("projectTableBody");
+
+        const emptyMessage = document.getElementById("emptyMessage");
+
+        const visibleProjects = getVisibleProjects();
+
+
+        tableBody.innerHTML = "";
+
+
+        if (visibleProjects.length === 0) {
+
+            emptyMessage.style.display = "block";
+
+            return;
+
+        }
+
+        emptyMessage.style.display = "none";
+
+
+        visibleProjects.forEach(function(item) {
+
+            const project = item.project;
+
+            const projectIndex = item.index;
+
+            const status = getProjectStatus(project);
+
+
+            const photo = project.photo_data || project.photo || "";
+
+            const name =
+                project.name ||
+                project.fullName ||
+                project.ownerName ||
+                currentUser?.name ||
+                username;
+
+            const email =
+                project.ownerEmail ||
+                project.registeredBy ||
+                project.userEmail ||
+                project.email ||
+                userEmail;
+
+            const projectName =
+                project.project_name ||
+                project.projectName ||
+                "Not Provided";
+
+            const projectEmail =
+                project.projectEmail ||
+                project.project_email ||
+                project.clientEmail ||
+                project.client_email ||
+                project.assignedTo ||
+                "Not Provided";
+
+            const role =
+                project.role ||
+                project.projectRole ||
+                "Client";
+
+
+            const updateColumn = userRole === "user"
+                ? `
+                    <select
+                        class="status-select"
+                        id="status-${projectIndex}"
+                    >
+
+                        <option value="Pending"
+                            ${status === "Pending" ? "selected" : ""}>
+                            Pending
+                        </option>
+
+                        <option value="In Progress"
+                            ${status === "In Progress" ? "selected" : ""}>
+                            In Progress
+                        </option>
+
+                        <option value="Completed"
+                            ${status === "Completed" ? "selected" : ""}>
+                            Completed
+                        </option>
+
+                        <option value="On Hold"
+                            ${status === "On Hold" ? "selected" : ""}>
+                            On Hold
+                        </option>
+
+                    </select>
+
+                    <br>
+
+                    <button
+                        class="update-btn"
+                        type="button"
+                        onclick="updateProjectStatus(${projectIndex})"
+                    >
+                        Save Changes
+                    </button>
+                `
+                : "<span>View only</span>";
+
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+
+                <td>
+                    ${
+                        photo
+                        ? `<img class="photo"
+                            src="${escapeHTML(photo)}"
+                            alt="Project photo">`
+                        : "No Photo"
+                    }
+                </td>
+
+                <td>${escapeHTML(name)}</td>
+
+                <td>${escapeHTML(email)}</td>
+
+                <td>${escapeHTML(projectName)}</td>
+
+                <td>${escapeHTML(projectEmail)}</td>
+
+                <td>${escapeHTML(role)}</td>
+
+                <td>
+                    ${getStatusBadge(status)}
+                </td>
+
+                <td>
+                    ${updateColumn}
+                </td>
+
+            `;
+
+            tableBody.appendChild(row);
+
+        });
+
+    }
+
+
+    // =====================================
+    // 7. UPDATE PROJECT STATUS
+    // =====================================
+
+    function updateProjectStatus(projectIndex) {
+
+        if (userRole !== "user") {
+
+            showMessage("Only users can update project status.", "error");
+
+            return;
+
+        }
+
+
+        // Get the latest project data from localStorage
+
+        const registrations = JSON.parse(
+            localStorage.getItem("freelanceFlowRegistrations") || "[]"
+        );
+
+
+        const project = registrations[projectIndex];
+
+
+        if (!project) {
+
+            showMessage("Project not found. Please refresh the page.", "error");
+
+            return;
+
+        }
+
+
+        // IMPORTANT: Verify project ownership before updating
+
+        if (getOwnerEmail(project) !== userEmail) {
+
+            showMessage(
+                "You are not authorized to update this project.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        const selectElement = document.getElementById(
+            "status-" + projectIndex
+        );
+
+
+        if (!selectElement) return;
+
+
+        const newStatus = selectElement.value;
+
+
+        const allowedStatuses = [
+            "Pending",
+            "In Progress",
+            "Completed",
+            "On Hold"
+        ];
+
+
+        if (!allowedStatuses.includes(newStatus)) {
+
+            showMessage("Invalid project status.", "error");
+
+            return;
+
+        }
+
+
+        // Update the status in the project record
+
+        project.project_status = newStatus;
+
+        project.status = newStatus;
+
+
+        // Save updated records
+
+        localStorage.setItem(
+            "freelanceFlowRegistrations",
+            JSON.stringify(registrations)
+        );
+
+
+        showMessage(
+            "Project status successfully updated to " + newStatus + "!",
+            "success"
+        );
+
+
+        // Refresh project table
+
+        displayProjects();
+
+    }
+
+
+    // =====================================
+    // 8. DISPLAY MESSAGE
+    // =====================================
+
+    function showMessage(message, type) {
+
+        const messageBox = document.getElementById("message");
+
+        messageBox.textContent = message;
+
+        messageBox.className =
+            "message " +
+            (type === "success" ? "success-message" : "error-message");
+
+    }
+
+
+    // =====================================
+    // 9. LOGOUT
+    // =====================================
+
+    function logout() {
+
+        sessionStorage.removeItem("loggedIn");
+
+        sessionStorage.removeItem("userRole");
+
+        sessionStorage.removeItem("username");
+
+        sessionStorage.removeItem("userEmail");
+
+        window.location.href = "login.html";
+
+    }
+
+
+    // =====================================
+    // 10. LOAD PROJECTS
+    // =====================================
+
+    displayProjects();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FreelanceFlow - Registered Projects</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f3ff;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7952db;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 30px;
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #7952db;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f1edff;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>FreelanceFlow - Registered Projects</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Project Name</th>
+        <th>Project Email</th>
+        <th>Role</th>
+        <th>Project Status</th>
+        <th>Registered On</th>
+    </tr>
+
+    {% for p in projects %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.email }}</td>
+        <td>{{ p.project_name }}</td>
+        <td>{{ p.project_email }}</td>
+        <td>{{ p.role }}</td>
+        <td>{{ p.project_status }}</td>
+        <td>{{ p.created_at }}</td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="8">No registered projects found.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

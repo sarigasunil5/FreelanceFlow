@@ -1,0 +1,310 @@
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | FreelanceFlow</title>
+
+    <link rel="stylesheet" href="../static/css/style1.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="hero">
+
+    <h1>Get in Touch</h1>
+
+    <p>We are always here to help you.</p>
+
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="reg1.html">Register</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+
+<main class="contact-main">
+
+    <!-- INTRODUCTION -->
+
+    <section class="contact-intro">
+
+        <span class="small-tag">WE WOULD LOVE TO HEAR FROM YOU</span>
+
+        <h2>Let's Start a Conversation.</h2>
+
+        <p>
+            Have a question, suggestion or complaint?
+            Feel free to contact the FreelanceFlow team.
+            We value your feedback and are always ready
+            to improve your experience.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT INFORMATION -->
+
+    <section class="contact-info">
+
+        <h2>Contact Information</h2>
+
+        <div class="contact-info-grid">
+
+            <div class="info-card">
+
+                <div class="info-icon">📧</div>
+
+                <h3>Email Address</h3>
+
+                <p>admin@freelanceflow.com</p>
+
+                <a href="mailto:admin@freelanceflow.com">
+                    Send an Email →
+                </a>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">🌐</div>
+
+                <h3>Website</h3>
+
+                <p>FreelanceFlow Official Website</p>
+
+                <a href="index.html">
+                    Visit Website →
+                </a>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">🕒</div>
+
+                <h3>Support Hours</h3>
+
+                <p>Monday - Friday</p>
+
+                <p>9:00 AM - 5:00 PM</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMPLAINT FORM -->
+
+    <section class="complaint-section">
+
+        <div class="form-heading">
+
+            <h2>Send Us a Message</h2>
+
+            <p>
+                Fill out the form below and let us know
+                how we can assist you.
+            </p>
+
+        </div>
+
+
+        <form id="contactForm" onsubmit="return submitContactForm()">
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="name">Your Name</label>
+
+                    <input type="text"
+                           id="name"
+                           placeholder="Enter your name"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Enter your email"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="subject">Subject</label>
+
+                <select id="subject" required>
+
+                    <option value="">Select a subject</option>
+
+                    <option>General Enquiry</option>
+
+                    <option>Technical Support</option>
+
+                    <option>Project Related Issue</option>
+
+                    <option>Payment Related Issue</option>
+
+                    <option>Complaint</option>
+
+                    <option>Feedback or Suggestions</option>
+
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="message">Your Message / Complaint</label>
+
+                <textarea
+                    id="message"
+                    rows="7"
+                    placeholder="Write your message or complaint here..."
+                    required
+                    oninput="countCharacters()"></textarea>
+
+                <p id="charCount">0 / 500 characters</p>
+
+            </div>
+
+
+            <div class="form-buttons">
+
+                <button type="submit">
+                    Submit Message →
+                </button>
+
+                <button type="reset" class="clear-btn"
+                        onclick="clearMessage()">
+                    Clear Form
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <p id="successMessage"></p>
+
+    </section>
+
+
+    <!-- EXTRA SUPPORT SECTION -->
+
+    <section class="support-note">
+
+        <h2>We're Here to Help!</h2>
+
+        <p>
+            Your experience matters to us.
+            Whether you need assistance with projects,
+            clients, deadlines or payments, the
+            FreelanceFlow team welcomes your questions
+            and suggestions.
+        </p>
+
+    </section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>&copy; 2026 FreelanceFlow. All Rights Reserved.</p>
+
+    <p>Designed to make freelance work simpler.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function countCharacters() {
+
+    let message = document.getElementById("message").value;
+
+    document.getElementById("charCount").innerHTML =
+        message.length + " / 500 characters";
+
+}
+
+
+function submitContactForm() {
+
+    let name = document.getElementById("name").value;
+
+    let email = document.getElementById("email").value;
+
+    let subject = document.getElementById("subject").value;
+
+    let message = document.getElementById("message").value;
+
+    if (message.length > 500) {
+
+        alert("Message cannot exceed 500 characters.");
+
+        return false;
+
+    }
+
+    document.getElementById("successMessage").innerHTML =
+        "Thank you, " + name +
+        "! Your message has been prepared successfully.";
+
+    document.getElementById("contactForm").reset();
+
+    document.getElementById("charCount").innerHTML =
+        "0 / 500 characters";
+
+    return false;
+
+}
+
+
+function clearMessage() {
+
+    document.getElementById("successMessage").innerHTML = "";
+
+    document.getElementById("charCount").innerHTML =
+        "0 / 500 characters";
+
+}
+
+</script>
+
+</body>
+</html>

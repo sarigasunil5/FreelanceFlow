@@ -1,0 +1,368 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceFlow | Register</title>
+    <link rel="stylesheet" href="../static/css/style1.css">
+
+    <style>
+        .view-projects-button {
+            display: none;
+            width: 100%;
+            margin-top: 18px;
+            padding: 16px;
+            border: 2px solid #7657d5;
+            border-radius: 35px;
+            background: white;
+            color: #7657d5;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .view-projects-button:hover { background: #f2edff; }
+        #registerMessage {
+            text-align: center;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+        #photoPreview {
+            display: none;
+            width: 120px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        .register-field textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            resize: vertical;
+        }
+        .register-field input[type="date"] { width: 100%; }
+        .deadline-help {
+            font-size: 12px;
+            color: #777;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body class="register-page">
+    <div class="register-container">
+        <div class="register-header">
+            <h1>Register with FreelanceFlow ✦</h1>
+            <p>Enter your project details to register your project.</p>
+            <p style="color:#d9534f;font-weight:bold;font-size:14px;">
+                ⚠️ Note: This form is strictly for clients only.
+            </p>
+        </div>
+
+        <form id="registerForm">
+            <div class="register-grid">
+                <div class="register-field">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your name" required>
+                </div>
+
+                <div class="register-field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="register-field">
+                    <label for="project">Project Name</label>
+                    <input type="text" id="project" name="project_name"
+                           placeholder="Enter project name" required>
+                </div>
+
+                <div class="register-field">
+                    <label for="project_description">Project Description</label>
+                    <textarea id="project_description" name="project_description"
+                              placeholder="Describe your project..." rows="4"
+                              required></textarea>
+                </div>
+
+                <div class="register-field">
+                    <label for="deadline">Project Deadline</label>
+                    <input type="date" id="deadline" name="deadline" required>
+                    <p class="deadline-help">
+                        Select the date by which the project must be completed.
+                    </p>
+                </div>
+
+                <div class="register-field">
+                    <label for="role">Select Role</label>
+                    <select id="role" name="role" required>
+                        <option value="">Choose Role</option>
+                        <option value="Freelancer">Freelancer</option>
+                        <option value="Client">Client</option>
+                        <option value="Manager">Project Manager</option>
+                    </select>
+                </div>
+
+                <div class="register-field">
+                    <label for="status">Project Status</label>
+                    <select id="status" name="project_status" required>
+                        <option value="">Choose Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="register-field">
+                    <label for="amount">Project Amount (₹)</label>
+                    <input type="number" id="amount" name="amount"
+                           min="1" step="0.01"
+                           placeholder="Enter project amount" required>
+                </div>
+            </div>
+
+            <div class="photo-section">
+                <label for="passport_photo">Upload Passport Size Photo</label>
+                <input type="file" id="passport_photo" name="passport_photo"
+                       accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+                <p>Upload JPG or PNG image (Maximum 2 MB)</p>
+                <img id="photoPreview" alt="Passport photo preview">
+            </div>
+
+            <button type="submit" class="register-button">
+                Register Project
+            </button>
+            <p id="registerMessage" role="status" aria-live="polite"></p>
+        </form>
+
+        <button type="button" id="viewProjectsButton"
+                class="view-projects-button"
+                onclick="window.location.href='registered_projects_preview.html'">
+            View Registered Projects →
+        </button>
+
+        <div class="register-footer">
+            <a href="index.html">Go to Home</a>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "freelanceFlowRegistrations";
+
+        const form = document.getElementById("registerForm");
+        const photoInput = document.getElementById("passport_photo");
+        const preview = document.getElementById("photoPreview");
+        const message = document.getElementById("registerMessage");
+        const viewButton = document.getElementById("viewProjectsButton");
+        const deadlineInput = document.getElementById("deadline");
+
+        // Use the browser's local date, not UTC, for the minimum deadline.
+        function getLocalToday() {
+            const now = new Date();
+            return now.getFullYear() + "-" +
+                String(now.getMonth() + 1).padStart(2, "0") + "-" +
+                String(now.getDate()).padStart(2, "0");
+        }
+
+        function setDeadlineMinimum() {
+            deadlineInput.min = getLocalToday();
+        }
+        setDeadlineMinimum();
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.style.color = type === "success" ? "green" : "red";
+        }
+
+        function readRegistrations() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (!stored) return [];
+
+            const parsed = JSON.parse(stored);
+            if (!Array.isArray(parsed)) {
+                throw new Error("Saved project data is not in the expected format.");
+            }
+            return parsed;
+        }
+
+        function saveRegistrationCookies(registration) {
+            const expiry = "; max-age=86400; path=/; SameSite=Lax";
+            const cookieValues = {
+                freelanceName: registration.name,
+                freelanceEmail: registration.email,
+                projectName: registration.project_name,
+                projectEmail: registration.project_email,
+                userRole: registration.role,
+                projectStatus: registration.project_status,
+                projectDeadline: registration.deadline
+            };
+
+            Object.entries(cookieValues).forEach(([key, value]) => {
+                document.cookie = key + "=" +
+                    encodeURIComponent(value || "") + expiry;
+            });
+        }
+
+        function startSession(registration) {
+            sessionStorage.setItem("sessionUsername", registration.name);
+            sessionStorage.setItem("sessionEmail", registration.email);
+            sessionStorage.setItem("sessionProject", registration.project_name);
+            sessionStorage.setItem("sessionProjectEmail", registration.project_email);
+            sessionStorage.setItem("sessionRole", registration.role);
+            sessionStorage.setItem("sessionStatus", registration.project_status);
+            sessionStorage.setItem("sessionDeadline", registration.deadline);
+            sessionStorage.setItem("sessionActive", "true");
+        }
+
+        photoInput.addEventListener("change", function () {
+            const file = this.files[0];
+            preview.style.display = "none";
+            preview.removeAttribute("src");
+
+            if (!file) return;
+
+            const allowedTypes = ["image/jpeg", "image/png"];
+
+            if (!allowedTypes.includes(file.type)) {
+                showMessage("Please upload only JPG or PNG images!", "error");
+                this.value = "";
+                return;
+            }
+
+            if (file.size > 2 * 1024 * 1024) {
+                showMessage("Photo must be smaller than 2 MB!", "error");
+                this.value = "";
+                return;
+            }
+
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+            message.textContent = "";
+        });
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Accept both role values used by the existing client login flow.
+            // Admin accounts are deliberately not allowed to register client projects.
+            const loggedIn = sessionStorage.getItem("loggedIn");
+            const accountRole = (sessionStorage.getItem("userRole") || "")
+                .trim().toLowerCase();
+            const currentUserEmail = (sessionStorage.getItem("userEmail") || "")
+                .trim().toLowerCase();
+
+            if (loggedIn !== "true" ||
+                !["user", "client"].includes(accountRole) ||
+                !currentUserEmail) {
+                showMessage(
+                    "Please log in with your Client/User account before registering a project.",
+                    "error"
+                );
+                return;
+            }
+
+            const photo = photoInput.files[0];
+            if (!photo) {
+                showMessage("Please upload your passport photo!", "error");
+                return;
+            }
+
+            if (!["image/jpeg", "image/png"].includes(photo.type)) {
+                showMessage("Please upload only JPG or PNG images!", "error");
+                return;
+            }
+
+            if (photo.size > 2 * 1024 * 1024) {
+                showMessage("Photo must be smaller than 2 MB!", "error");
+                return;
+            }
+
+            const today = getLocalToday();
+            if (!deadlineInput.value || deadlineInput.value < today) {
+                showMessage("Please select today or a future deadline!", "error");
+                return;
+            }
+
+            const amount = Number(document.getElementById("amount").value);
+            if (!Number.isFinite(amount) || amount <= 0) {
+                showMessage("Please enter a valid project amount greater than zero.", "error");
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function () {
+                try {
+                    const fullName = document.getElementById("name").value.trim();
+                    const contactEmail = document.getElementById("email").value
+                        .trim().toLowerCase();
+
+                    // The original form does not contain separate projectEmail
+                    // or clientName inputs. Use the existing Email and Full Name
+                    // fields instead, avoiding null.value JavaScript errors.
+                    const registration = {
+                        projectId: Date.now(),
+                        ownerEmail: currentUserEmail,
+                        name: fullName,
+                        email: contactEmail,
+                        clientName: fullName,
+                        project_name: document.getElementById("project").value.trim(),
+                        project_description: document.getElementById("project_description").value.trim(),
+                        project_email: contactEmail,
+                        role: document.getElementById("role").value,
+                        project_status: document.getElementById("status").value,
+                        assignedTo: "",
+                        amount: amount,
+                        paymentStatus: "Pending",
+                        paymentMethod: "Not Selected",
+                        deadline: deadlineInput.value,
+                        photo_name: photo.name,
+                        photo_data: reader.result,
+                        submitted_at: new Date().toLocaleString()
+                    };
+
+                    const registrations = readRegistrations();
+                    registrations.push(registration);
+
+                    // Save first. If storage is full, show the error without
+                    // displaying a false success message.
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+
+                    saveRegistrationCookies(registration);
+                    startSession(registration);
+
+                    showMessage(
+                        "Project registered successfully! You can now view your registered projects.",
+                        "success"
+                    );
+                    viewButton.style.display = "block";
+
+                    form.reset();
+                    preview.style.display = "none";
+                    preview.removeAttribute("src");
+                    setDeadlineMinimum();
+                } catch (error) {
+                    console.error("Project registration failed:", error);
+                    showMessage(
+                        "Unable to save the project. Your browser storage may be full. Try a smaller photo or remove old test records.",
+                        "error"
+                    );
+                }
+            };
+
+            reader.onerror = function () {
+                showMessage("Unable to read the uploaded photo. Please try again.", "error");
+            };
+
+            reader.readAsDataURL(photo);
+        });
+    </script>
+</body>
+</html>

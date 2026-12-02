@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment | FreelanceFlow</title>
+
+    <link rel="stylesheet" href="../static/css/payment.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="hero">
+        <h1>FreelanceFlow ✦</h1>
+        <p>Freelance Management System</p>
+        <h4>Your work. Your clients. Your flow.</h4>
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="payment.html" class="active">Payment</a>
+        <a href="login.html" onclick="logout()">Logout</a>
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="payment-container">
+
+
+        <!-- PAYMENT INTRODUCTION -->
+
+        
+
+            <p>
+                Make payments easily using Google Pay or Debit/Credit Card.
+                Enjoy a simple, secure and convenient payment experience
+                with FreelanceFlow.
+            </p>
+
+            
+
+
+        <!-- PAYMENT FORM -->
+
+
+</div>
+        <section class="payment-card" id="payment-options">
+
+            <h2>Complete Your Payment ✦</h2>
+
+            <p class="subtitle">
+                Choose your preferred payment method.
+            </p>
+
+            <div class="demo-notice">
+                Demo Payment System – No real money will be transferred.
+            </div>
+
+
+            <!-- USER DETAILS -->
+
+            <div class="user-info">
+    <p>
+        Welcome, <strong id="displayUsername">User</strong>
+    </p>
+</div>
+
+
+            <!-- AMOUNT -->
+
+            <div class="form-group">
+
+                <label for="amount">Payment Amount (₹)</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    value="1500"
+                    min="1"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PAYMENT METHOD -->
+
+            <h3>Select Payment Method</h3>
+
+            <div class="payment-options">
+
+                <button
+                    type="button"
+                    class="method-btn active"
+                    id="gpayBtn"
+                    onclick="selectPayment('gpay')"
+                >
+                    Google Pay
+                </button>
+
+                <button
+                    type="button"
+                    class="method-btn"
+                    id="cardBtn"
+                    onclick="selectPayment('card')"
+                >
+                    Debit / Credit Card
+                </button>
+
+            </div>
+
+
+            <!-- GOOGLE PAY SECTION -->
+
+            <section id="gpaySection" class="payment-method">
+
+                <h3>Google Pay Payment</h3>
+
+                <p class="instruction">
+                    Scan the QR code below for demo payment.
+                </p>
+
+               
+<div class="qr-container">
+
+    <img
+        id="qrCode"
+        src=""
+        alt="Demo Google Pay QR Code"
+        width="250"
+        height="250"
+    >
+
+    <p>FreelanceFlow Demo</p>
+
+</div>
+
+                <p class="upi-id">
+                    Demo UPI ID: freelanceflow-demo@upi
+                </p>
+
+                <button
+                    type="button"
+                    class="pay-btn"
+                    onclick="sendOTP()"
+                >
+                    Continue to OTP Verification
+                </button>
+
+            </section>
+
+
+            <!-- CARD PAYMENT SECTION -->
+
+            <section id="cardSection" class="payment-method hidden">
+
+                <h3>Card Details</h3>
+
+                <form id="cardForm">
+
+                    <div class="form-group">
+
+                        <label for="cardName">Cardholder Name</label>
+
+                        <input
+                            type="text"
+                            id="cardName"
+                            placeholder="Enter cardholder name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cardNumber">Card Number</label>
+
+                        <input
+                            type="text"
+                            id="cardNumber"
+                            placeholder="1234 5678 9012 3456"
+                            maxlength="19"
+                            inputmode="numeric"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="card-row">
+
+                        <div class="form-group">
+
+                            <label for="expiry">Expiry Date</label>
+
+                            <input
+                                type="text"
+                                id="expiry"
+                                placeholder="MM/YY"
+                                maxlength="5"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="cvv">CVV</label>
+
+                            <input
+                                type="password"
+                                id="cvv"
+                                placeholder="123"
+                                maxlength="4"
+                                inputmode="numeric"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="pay-btn">
+                        Continue to OTP Verification
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- OTP VERIFICATION -->
+
+            <section id="otpSection" class="otp-section hidden">
+
+                <h3>OTP Verification</h3>
+
+                <p>
+                    Enter the demo OTP displayed below to verify your payment.
+                </p>
+
+                <div class="demo-otp">
+                    Demo OTP:
+                    <strong id="demoOTP"></strong>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="otp">Enter OTP</label>
+
+                    <input
+                        type="text"
+                        id="otp"
+                        placeholder="Enter 6-digit OTP"
+                        maxlength="6"
+                        inputmode="numeric"
+                    >
+
+                </div>
+
+                <button
+                    type="button"
+                    class="pay-btn"
+                    onclick="verifyOTP()"
+                >
+                    Verify & Complete Payment
+                </button>
+
+            </section>
+
+
+            <!-- PAYMENT RESULT -->
+
+            <section id="successSection" class="success-section hidden">
+
+                <div class="success-icon">✓</div>
+
+                <h2>Payment Successful!</h2>
+
+                <p>
+                    Your demo payment has been completed successfully.
+                </p>
+
+                <div class="receipt">
+
+                    <p>
+                        <strong>Transaction ID:</strong>
+                        <span id="transactionID"></span>
+                    </p>
+
+                    <p>
+                        <strong>Payment Method:</strong>
+                        <span id="paymentMethod"></span>
+                    </p>
+
+                    <p>
+                        <strong>Amount:</strong>
+                        ₹<span id="paidAmount"></span>
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="paid">Successful</span>
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="pay-btn"
+                    onclick="window.location.href='dashboard.html'"
+                >
+                    Back to Dashboard
+                </button>
+
+            </section>
+
+
+            <!-- ERROR MESSAGE -->
+
+            <p id="errorMessage" class="error-message"></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 FreelanceFlow. All Rights Reserved.</p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../static/js/payment.js"></script>
+
+</body>
+</html>

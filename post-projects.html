@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Requests | FreelanceFlow</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f2fc;
+            color: #30294b;
+        }
+
+        header {
+            background: linear-gradient(120deg, #8065e8, #c49ae8, #f5a2a2);
+            color: white;
+            padding: 25px 5%;
+        }
+
+        header h1 { margin: 0; }
+
+        nav {
+            background: white;
+            padding: 17px 5%;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 12px #30294b10;
+        }
+
+        nav a {
+            color: #7657d5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover { color: #4930a5; }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #30294b15;
+        }
+
+        h2, h3 { color: #7657d5; }
+
+        .form-group { margin-bottom: 18px; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d9d2ec;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            background: #7657d5;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px 5px 5px 0;
+        }
+
+        button:hover { background: #6242c0; }
+
+        .accept-btn { background: #238b57; }
+        .accept-btn:hover { background: #176c40; }
+
+        .reject-btn { background: #d94b5b; }
+        .reject-btn:hover { background: #b83243; }
+
+        #message, #requestMessage {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .request-card {
+            border: 1px solid #e3dcf3;
+            border-left: 5px solid #8065e8;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 10px;
+            background: #fcfaff;
+        }
+
+        .request-card p {
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+            margin: 9px 0;
+        }
+
+        .request-card strong { color: #5941a8; }
+
+        .amount {
+            color: #238b57;
+            font-weight: bold;
+            font-size: 19px;
+        }
+
+        .budget {
+            color: #7657d5;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            background: #f5f2fc;
+            padding: 18px;
+            border-radius: 8px;
+            color: #6b6280;
+        }
+
+        .divider {
+            border: 0;
+            border-top: 1px solid #e5def3;
+            margin: 35px 0;
+        }
+
+        footer {
+            background: #29243b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 45px;
+        }
+
+        @media (max-width: 600px) {
+            .container { margin: 20px 12px; padding: 18px; }
+            nav { gap: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>FreelanceFlow ✦</h1>
+    <p>Manage Your Projects and Freelancer Applications</p>
+</header>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="#postProject">Post Project</a>
+    <a href="#projectRequests">Project Requests</a>
+    <a href="dashboard.html">My Projects</a>
+    <a href="#" onclick="logout(); return false;">Logout</a>
+</nav>
+
+<!-- POST PROJECT SECTION -->
+<div class="container" id="postProject">
+    <h2>Create a New Project</h2>
+    <p>Describe the work you want a freelancer to complete.</p>
+
+    <form id="projectForm">
+        <div class="form-group">
+            <label for="title">Project Title</label>
+            <input type="text" id="title" required
+                   placeholder="Example: Website Development">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Project Description</label>
+            <textarea id="description" required
+                      placeholder="Describe your project requirements"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="budget">Your Project Budget (₹)</label>
+            <input type="number" id="budget" min="1" step="0.01"
+                   required placeholder="Enter your budget">
+        </div>
+
+        <div class="form-group">
+            <label for="skills">Required Skills</label>
+            <input type="text" id="skills" required
+                   placeholder="Example: HTML, CSS, JavaScript">
+        </div>
+
+        <button type="submit">Post Project</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<hr class="divider">
+
+<!-- PROJECT REQUESTS SECTION -->
+<div class="container" id="projectRequests">
+    <h2>Project Requests</h2>
+
+    <p>
+        Here you can review applications sent by freelancers
+        for your projects. Check their proposed amount and proposal
+        before accepting or rejecting an application.
+    </p>
+
+    <div id="requestsContainer">
+        <p class="empty-message">Loading project requests...</p>
+    </div>
+
+    <p id="requestMessage"></p>
+</div>
+
+<footer>
+    <p>FreelanceFlow ✦</p>
+    <p>Your work. Your clients. Your flow.</p>
+    <p>© 2026 FreelanceFlow. All Rights Reserved.</p>
+</footer>
+
+<script>
+    // 1. CLIENT LOGIN VALIDATION
+    const role = sessionStorage.getItem("userRole");
+    const email = (sessionStorage.getItem("userEmail") || "")
+        .trim().toLowerCase();
+    const loggedIn = sessionStorage.getItem("loggedIn") === "true";
+
+    if (
+        !loggedIn ||
+        !["client", "user"].includes(role) ||
+        !email
+    ) {
+        alert("Please log in using your client account.");
+        window.location.href = "login.html";
+        throw new Error("Client login required.");
+    }
+
+    // 2. STORAGE HELPERS
+    function getStorage(key) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key) || "[]");
+            return Array.isArray(data) ? data : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveStorage(key, data) {
+        localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    function getProjectId(project) {
+        return String(
+            project.id || project.projectId || project.projectID || ""
+        );
+    }
+
+    // 3. FIND THE PROJECT RELATED TO AN APPLICATION
+    function getProjectForApplication(application) {
+        const projects = [
+            ...getStorage("freelanceFlowProjects"),
+            ...getStorage("freelanceFlowRegistrations")
+        ];
+
+        const applicationProjectId = String(
+            application.projectId ||
+            application.projectID ||
+            application.projectKey ||
+            ""
+        );
+
+        return projects.find(project =>
+            getProjectId(project) === applicationProjectId
+        ) || {};
+    }
+
+    // 4. GET THE CLIENT EMAIL FOR AN APPLICATION
+    function getApplicationClientEmail(application) {
+        const project = getProjectForApplication(application);
+
+        return String(
+            application.clientEmail ||
+            application.ownerEmail ||
+            application.projectClientEmail ||
+            project.clientEmail ||
+            project.ownerEmail ||
+            project.email ||
+            ""
+        ).trim().toLowerCase();
+    }
+
+    // 5. GET APPLICATION STATUS
+    function getApplicationStatus(application) {
+        return String(
+            application.applicationStatus ||
+            application.status ||
+            "Pending"
+        ).trim().toLowerCase();
+    }
+
+    // 6. POST A NEW PROJECT
+    document.getElementById("projectForm").addEventListener(
+        "submit",
+        function(event) {
+            event.preventDefault();
+
+            const title = document.getElementById("title").value.trim();
+            const description = document.getElementById("description").value.trim();
+            const budget = Number(document.getElementById("budget").value);
+            const skills = document.getElementById("skills").value.trim();
+            const message = document.getElementById("message");
+
+            if (
+                !title || !description || !skills ||
+                !Number.isFinite(budget) || budget <= 0
+            ) {
+                message.style.color = "#d94b5b";
+                message.textContent = "Please enter valid project details.";
+                return;
+            }
+
+            const projects = getStorage("freelanceFlowProjects");
+
+            const newProject = {
+                id: Date.now().toString(),
+                title: title,
+                description: description,
+                budget: budget,
+                skills: skills,
+                clientName: sessionStorage.getItem("username") || "Client",
+                clientEmail: email,
+                status: "Open",
+                assignedFreelancerEmail: "",
+                assignedFreelancerName: "",
+                createdAt: new Date().toLocaleString()
+            };
+
+            projects.push(newProject);
+            saveStorage("freelanceFlowProjects", projects);
+
+            message.style.color = "#238b57";
+            message.textContent =
+                "Project posted successfully! Freelancers can now apply.";
+
+            document.getElementById("projectForm").reset();
+        }
+    );
+
+    // 7. DISPLAY APPLICATIONS SENT TO THIS CLIENT
+    function displayRequests() {
+        const applications = getStorage("freelanceFlowApplications");
+        const requestsContainer = document.getElementById("requestsContainer");
+
+        const myRequests = applications
+            .map((application, originalIndex) => ({
+                application,
+                originalIndex
+            }))
+            .filter(item => {
+                return getApplicationClientEmail(item.application) === email &&
+                    getApplicationStatus(item.application) === "pending";
+            });
+
+        if (myRequests.length === 0) {
+            requestsContainer.innerHTML = `
+                <p class="empty-message">
+                    No pending freelancer applications found.
+                    When a freelancer applies for one of your projects,
+                    their request will appear here.
+                </p>
+            `;
+            return;
+        }
+
+        requestsContainer.innerHTML = myRequests.map(item => {
+            const application = item.application;
+            const project = getProjectForApplication(application);
+
+            const projectName =
+                application.projectName ||
+                application.title ||
+                project.title ||
+                project.project_name ||
+                "Project";
+
+            const freelancerName =
+                application.freelancerName ||
+                application.name ||
+                "Freelancer";
+
+            const freelancerEmail =
+                application.freelancerEmail ||
+                application.email ||
+                "Not provided";
+
+            const description =
+                application.projectDescription ||
+                application.description ||
+                project.description ||
+                "No description provided.";
+
+            // The freelancer's own proposed amount.
+            const proposedAmount = application.proposedAmount;
+
+            // The budget entered by the client when posting the project.
+            const clientBudget =
+                project.budget ?? project.amount ?? "Not specified";
+
+            const skills =
+                application.skills ||
+                application.requiredSkills ||
+                project.skills ||
+                "Not specified";
+
+            const proposal =
+                application.proposal ||
+                application.message ||
+                "No proposal message provided.";
+
+            const appliedAt =
+                application.appliedAt ||
+                application.applicationDate ||
+                application.createdAt ||
+                "Not available";
+
+            const proposedAmountDisplay =
+                proposedAmount !== undefined &&
+                proposedAmount !== null &&
+                proposedAmount !== ""
+                    ? "₹" + Number(proposedAmount).toLocaleString("en-IN")
+                    : "Not provided";
+
+            const clientBudgetDisplay =
+                typeof clientBudget === "number"
+                    ? "₹" + clientBudget.toLocaleString("en-IN")
+                    : escapeHTML(clientBudget);
+
+            return `
+                <div class="request-card">
+                    <h3>${escapeHTML(projectName)}</h3>
+
+                    <p>
+                        <strong>Freelancer Name:</strong>
+                        ${escapeHTML(freelancerName)}
+                    </p>
+
+                    <p>
+                        <strong>Freelancer Email:</strong>
+                        ${escapeHTML(freelancerEmail)}
+                    </p>
+
+                    <p>
+                        <strong>Project Description:</strong>
+                        ${escapeHTML(description)}
+                    </p>
+
+                    <p class="budget">
+                        Client's Original Budget:
+                        ${clientBudgetDisplay}
+                    </p>
+
+                    <p class="amount">
+                        Freelancer's Proposed Amount:
+                        ${escapeHTML(proposedAmountDisplay)}
+                    </p>
+
+                    <p>
+                        <strong>Skills:</strong>
+                        ${escapeHTML(skills)}
+                    </p>
+
+                    <p>
+                        <strong>Freelancer's Proposal:</strong><br>
+                        ${escapeHTML(proposal)}
+                    </p>
+
+                    <p>
+                        <strong>Applied At:</strong>
+                        ${escapeHTML(appliedAt)}
+                    </p>
+
+                    <p><strong>Status:</strong> Pending</p>
+
+                    <button class="accept-btn"
+                        onclick="updateApplication(${item.originalIndex}, 'Accepted')">
+                        Accept
+                    </button>
+
+                    <button class="reject-btn"
+                        onclick="updateApplication(${item.originalIndex}, 'Rejected')">
+                        Reject
+                    </button>
+                </div>
+            `;
+        }).join("");
+    }
+
+    // 8. ACCEPT OR REJECT A FREELANCER APPLICATION
+    function updateApplication(index, newStatus) {
+        const applications = getStorage("freelanceFlowApplications");
+
+        if (index < 0 || index >= applications.length) {
+            alert("Application not found.");
+            return;
+        }
+
+        const application = applications[index];
+
+        if (getApplicationClientEmail(application) !== email) {
+            alert("You cannot manage another client's application.");
+            return;
+        }
+
+        if (getApplicationStatus(application) !== "pending") {
+            alert("This application has already been processed.");
+            return;
+        }
+
+        const project = getProjectForApplication(application);
+
+        if (newStatus === "Accepted") {
+            const acceptedProjects = getStorage("freelanceFlowClientProjects");
+
+            const applicationId = String(
+                application.applicationId ||
+                application.id ||
+                ("application_" + index)
+            );
+
+            const alreadyAccepted = acceptedProjects.some(item =>
+                String(item.sourceApplicationId || "") === applicationId
+            );
+
+            if (!alreadyAccepted) {
+                const acceptedProject = {
+                    ...project,
+
+                    id: "accepted_" + Date.now(),
+                    sourceApplicationId: applicationId,
+
+                    title:
+                        application.projectName ||
+                        project.title ||
+                        project.project_name ||
+                        "Freelance Project",
+
+                    description:
+                        application.projectDescription ||
+                        project.description ||
+                        "",
+
+                    budget: project.budget ?? project.amount ?? 0,
+
+                    // Store the agreed amount separately from the client's budget.
+                    agreedAmount:
+                        application.proposedAmount ??
+                        application.budget ??
+                        project.budget ??
+                        0,
+
+                    skills:
+                        application.skills ||
+                        application.requiredSkills ||
+                        project.skills ||
+                        "",
+
+                    clientEmail: email,
+                    ownerEmail: email,
+                    clientName: sessionStorage.getItem("username") || "Client",
+
+                    freelancerName:
+                        application.freelancerName ||
+                        application.name ||
+                        "Freelancer",
+
+                    freelancerEmail:
+                        application.freelancerEmail ||
+                        application.email ||
+                        "",
+
+                    projectStatus: "Pending",
+                    paymentStatus: "Pending",
+                    acceptedAt: new Date().toLocaleString()
+                };
+
+                acceptedProjects.push(acceptedProject);
+                saveStorage("freelanceFlowClientProjects", acceptedProjects);
+            }
+
+            application.applicationStatus = "Accepted";
+            application.status = "Accepted";
+            application.acceptedAt = new Date().toLocaleString();
+
+        } else if (newStatus === "Rejected") {
+            // Rejected applications remain in the applications list.
+            // They are not added to accepted projects.
+            application.applicationStatus = "Rejected";
+            application.status = "Rejected";
+            application.rejectedAt = new Date().toLocaleString();
+        }
+
+        saveStorage("freelanceFlowApplications", applications);
+
+        const requestMessage = document.getElementById("requestMessage");
+        requestMessage.style.color =
+            newStatus === "Accepted" ? "#238b57" : "#d94b5b";
+
+        requestMessage.textContent = newStatus === "Accepted"
+            ? "Application accepted! The project has been added to your projects."
+            : "Application rejected successfully.";
+
+        displayRequests();
+    }
+
+    // Allow the request-card buttons to call this function.
+    window.updateApplication = updateApplication;
+
+    // 9. INITIAL DISPLAY
+    displayRequests();
+
+    // 10. LOGOUT
+    function logout() {
+        sessionStorage.removeItem("loggedIn");
+        sessionStorage.removeItem("userRole");
+        sessionStorage.removeItem("username");
+        sessionStorage.removeItem("userEmail");
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

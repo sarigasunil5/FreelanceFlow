@@ -1,0 +1,137 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>No Projects Found | FreelanceFlow</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f8f6ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #293451;
+        }
+
+        .oops-card {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            padding: 55px 35px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(80,60,120,0.12);
+        }
+
+        .oops-icon {
+            font-size: 75px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #8065e8;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 17px;
+            color: #68738b;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .username {
+            color: #8065e8;
+            font-weight: bold;
+        }
+
+        .home-btn, .register-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 25px;
+            margin: 8px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .home-btn {
+            background: #8065e8;
+            color: white;
+        }
+
+        .register-btn {
+            background: #f0eaff;
+            color: #6849cc;
+        }
+
+        .home-btn:hover {
+            background: #6849cc;
+        }
+
+        .register-btn:hover {
+            background: #e3d8ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="oops-card">
+
+        <div class="oops-icon">😕</div>
+
+        <h1>Oops! No Projects Found</h1>
+
+        <p id="oopsMessage">
+            We couldn't find any registered projects for your account.
+        </p>
+
+        <p>
+            Don't worry! You can register a new project to get started.
+        </p>
+
+        <a href="index.html" class="home-btn">Go to Home</a>
+
+        <a href="reg1.html" class="register-btn" id="registerLink">
+            Register a Project
+        </a>
+
+    </div>
+
+    <script>
+
+        let username = sessionStorage.getItem("username");
+        let userRole = sessionStorage.getItem("userRole");
+
+        let message = document.getElementById("oopsMessage");
+
+        if (userRole === "user") {
+            message.innerHTML =
+                "Sorry, <span class='username'></span>! " +
+                "You haven't registered any projects yet.";
+
+            message.querySelector(".username").textContent = username || "User";
+        }
+
+        else if (userRole === "admin") {
+            message.textContent =
+                "There are currently no registered projects in FreelanceFlow.";
+            document.getElementById("registerLink").style.display = "none";
+        }
+
+    </script>
+
+</body>
+</html>

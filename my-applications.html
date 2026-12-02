@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreelanceFlow | My Applications</title>
+
+    <link rel="stylesheet" href="../static/css/style1.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f2fc;
+            color: #30294b;
+        }
+
+        header {
+            background: linear-gradient(120deg, #8065e8, #c49ae8, #f5a2a2);
+            color: white;
+            padding: 23px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            background: white;
+            color: #7657d5;
+            text-decoration: none;
+            padding: 10px 17px;
+            border-radius: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .intro {
+            background: #f0eaff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .intro h2 {
+            color: #7657d5;
+            margin-top: 0;
+        }
+
+        .intro p {
+            line-height: 1.7;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(60, 40, 100, 0.07);
+        }
+
+        .summary-card p {
+            color: #786c91;
+            margin-top: 0;
+        }
+
+        .summary-card h2 {
+            color: #7657d5;
+            margin-bottom: 0;
+        }
+
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(60, 40, 100, 0.07);
+        }
+
+        .table-card h3 {
+            color: #7657d5;
+            margin-top: 0;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee9f8;
+        }
+
+        th {
+            background: #f0ebff;
+            color: #59429e;
+        }
+
+        tr:hover td {
+            background: #fcfaff;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff0d9;
+            color: #9a6415;
+        }
+
+        .accepted {
+            background: #e4f8e9;
+            color: #23733b;
+        }
+
+        .rejected {
+            background: #ffe5e5;
+            color: #b52b2b;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: #786c91;
+        }
+
+        .explore-button {
+            display: inline-block;
+            background: #8065e8;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 25px;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #29243b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <h1>FreelanceFlow ✦</h1>
+
+        <nav>
+            <a href="freelancer-dashboard.html">Dashboard</a>
+            <a href="available-projects.html">Available Projects</a>
+            <a href="#" onclick="logout(); return false;">Logout</a>
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        <section class="intro">
+
+            <h2>My Applications 📨</h2>
+
+            <p>
+                Track the projects you have applied for.
+                You can check whether your request is pending,
+                accepted or rejected by the client.
+            </p>
+
+            <p id="welcomeMessage"></p>
+
+        </section>
+
+
+        <!-- APPLICATION SUMMARY -->
+
+        <div class="summary">
+
+            <div class="summary-card">
+                <p>Total Applications</p>
+                <h2 id="totalApplications">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Pending</p>
+                <h2 id="pendingApplications">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Accepted</p>
+                <h2 id="acceptedApplications">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Rejected</p>
+                <h2 id="rejectedApplications">0</h2>
+            </div>
+
+        </div>
+
+
+        <!-- APPLICATION TABLE -->
+
+        <div class="table-card">
+
+            <h3>My Project Requests</h3>
+
+            <div id="applicationContent"></div>
+
+        </div>
+
+
+        <a href="available-projects.html" class="explore-button">
+            Explore More Projects →
+        </a>
+
+    </main>
+
+
+    <footer>
+
+        <p>FreelanceFlow ✦</p>
+        <p>Your work. Your clients. Your flow.</p>
+        <p>© 2026 FreelanceFlow. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <script>
+
+        // 1. CHECK LOGIN
+
+        const loggedIn = sessionStorage.getItem("loggedIn");
+        const userRole = sessionStorage.getItem("userRole");
+
+        const username =
+            sessionStorage.getItem("username") || "Freelancer";
+
+        const userEmail =
+            (sessionStorage.getItem("userEmail") || "").toLowerCase();
+
+
+        if (
+            loggedIn !== "true" ||
+            userRole !== "freelancer" ||
+            !userEmail
+        ) {
+            alert("Please login using a Freelancer account.");
+            window.location.href = "login.html";
+        }
+
+
+        document.getElementById("welcomeMessage").textContent =
+            "Welcome, " + username + "!";
+
+
+        // 2. GET APPLICATIONS FROM LOCAL STORAGE
+
+        const allApplications = JSON.parse(
+            localStorage.getItem("freelanceFlowApplications") || "[]"
+        );
+
+
+        // 3. GET ONLY THE LOGGED-IN FREELANCER'S APPLICATIONS
+
+        const myApplications = allApplications.filter(function(application) {
+
+            return (application.freelancerEmail || "").toLowerCase()
+                === userEmail;
+
+        });
+
+
+        // 4. SAFE HTML DISPLAY
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[char];
+
+            });
+
+        }
+
+
+        // 5. DISPLAY APPLICATION STATUS
+
+        function getStatus(status) {
+
+            const safeStatus = String(status || "Pending").toLowerCase();
+
+            if (safeStatus === "accepted") {
+                return '<span class="status accepted">Accepted</span>';
+            }
+
+            if (safeStatus === "rejected") {
+                return '<span class="status rejected">Rejected</span>';
+            }
+
+            return '<span class="status pending">Pending</span>';
+
+        }
+
+
+        // 6. UPDATE SUMMARY
+
+        const total = myApplications.length;
+
+        const pending = myApplications.filter(function(application) {
+            return String(application.applicationStatus || "Pending").toLowerCase()
+                === "pending";
+        }).length;
+
+        const accepted = myApplications.filter(function(application) {
+            return String(application.applicationStatus || "").toLowerCase()
+                === "accepted";
+        }).length;
+
+        const rejected = myApplications.filter(function(application) {
+            return String(application.applicationStatus || "").toLowerCase()
+                === "rejected";
+        }).length;
+
+
+        document.getElementById("totalApplications").textContent = total;
+
+        document.getElementById("pendingApplications").textContent = pending;
+
+        document.getElementById("acceptedApplications").textContent = accepted;
+
+        document.getElementById("rejectedApplications").textContent = rejected;
+
+
+        // 7. DISPLAY APPLICATION TABLE
+
+        function displayApplications() {
+
+            const content = document.getElementById("applicationContent");
+
+            if (myApplications.length === 0) {
+
+                content.innerHTML = `
+                    <div class="empty">
+                        <h2>No Applications Yet 😔</h2>
+
+                        <p>
+                            You have not applied for any projects yet.
+                        </p>
+
+                        <a href="available-projects.html"
+                           class="explore-button">
+                            Browse Available Projects
+                        </a>
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            let rows = "";
+
+            myApplications.forEach(function(application, index) {
+
+                rows += `
+                    <tr>
+
+                        <td>${index + 1}</td>
+
+                        <td>
+                            ${escapeHTML(application.projectName)}
+                        </td>
+
+                        <td>
+                            ${escapeHTML(application.clientName)}
+                        </td>
+
+                        <td>
+                            ${escapeHTML(application.clientEmail)}
+                        </td>
+
+                        <td>
+                            ${escapeHTML(application.appliedAt)}
+                        </td>
+
+                        <td>
+                            ${getStatus(application.applicationStatus)}
+                        </td>
+
+                    </tr>
+                `;
+
+            });
+
+
+            content.innerHTML = `
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Project Name</th>
+                                <th>Client Name</th>
+                                <th>Client Email</th>
+                                <th>Applied On</th>
+                                <th>Application Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            ${rows}
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            `;
+
+        }
+
+
+        // 8. LOGOUT
+
+        function logout() {
+
+            sessionStorage.removeItem("loggedIn");
+            sessionStorage.removeItem("userRole");
+            sessionStorage.removeItem("username");
+            sessionStorage.removeItem("userEmail");
+
+            alert("You have been logged out successfully!");
+
+            window.location.href = "login.html";
+
+        }
+
+
+        // LOAD APPLICATIONS
+
+        displayApplications();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,664 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceFlow | Dashboard</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f2fc;
+            color: #30294b;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(120deg, #8065e8, #b18ce8, #f5a2a2);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 { font-size: 40px; margin-bottom: 5px; }
+
+        nav {
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 16px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 12px rgba(0,0,0,.07);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #514477;
+            font-weight: 600;
+        }
+
+        nav a:hover { color: #8065e8; }
+
+        #requestCount {
+            color: #7657d5;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .welcome, .payment-card, .card, .summary-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(60,40,100,.07);
+        }
+
+        h2, h3 { color: #7657d5; margin-bottom: 15px; }
+
+        .welcome p, .payment-card p {
+            color: #625a75;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .role-label {
+            display: inline-block;
+            background: #eee8ff;
+            color: #6849cc;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .dashboard-btn {
+            display: inline-block;
+            background: linear-gradient(120deg, #8065e8, #b18ce8);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 8px 8px 5px 0;
+        }
+
+        .dashboard-btn:hover { opacity: .9; }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card p { color: #786c91; margin-bottom: 10px; }
+        .summary-card h2 { font-size: 28px; }
+
+        .table-wrapper { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #eee9f8;
+            text-align: left;
+        }
+
+        th { background: #8065e8; color: white; }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #fff0d9;
+            color: #9a6415;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .paid, .accepted {
+            background: #e4f8e9;
+            color: #23733b;
+        }
+
+        .rejected {
+            background: #ffe5e5;
+            color: #b42318;
+        }
+
+        .pay-button {
+            background: #7657d5;
+            color: white;
+            margin: 5px;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px 20px;
+            color: #786c91;
+        }
+
+        footer {
+            background: #29243b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            header h1 { font-size: 30px; }
+            nav { gap: 18px; }
+            .container { width: 94%; margin: 25px auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>FreelanceFlow ✦</h1>
+    <p>Freelance Management System</p>
+    <h4>Your work. Your clients. Your flow.</h4>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="projects.html">Projects</a>
+
+    <a href="post-projects.html#projectRequests" id="requestsLink">
+        Project Requests <span id="requestCount">(0)</span>
+    </a>
+
+    <a href="payment.html" id="paymentLink">Payment</a>
+    <a href="#" onclick="logout(); return false;">Logout</a>
+</nav>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2 id="welcomeMessage">Welcome!</h2>
+        <p id="welcomeDescription">
+            Here is an overview of your projects and payments.
+        </p>
+        <span id="roleLabel" class="role-label"></span>
+        <br>
+
+        <a href="post-projects.html#projectRequests"
+           class="dashboard-btn" id="viewRequestsButton">
+            View Project Requests →
+        </a>
+
+        <a href="post-projects.html#postProject"
+           class="dashboard-btn" id="postProjectButton">
+            Post a Project →
+        </a>
+    </section>
+
+    <section class="payment-card" id="paymentCard">
+        <h3>Payment Management 💳</h3>
+        <p>
+            Manage your project payments through FreelanceFlow.
+        </p>
+        <a href="payment.html" class="dashboard-btn">Make Payment →</a>
+    </section>
+
+    <div id="dashboardContent"></div>
+
+</main>
+
+<footer>
+    <p>© 2026 FreelanceFlow. All Rights Reserved.</p>
+</footer>
+
+<script>
+    // 1. LOGIN VALIDATION
+    const loggedIn = sessionStorage.getItem("loggedIn");
+    const userRole = sessionStorage.getItem("userRole");
+    const userEmail = (sessionStorage.getItem("userEmail") || "")
+        .trim().toLowerCase();
+    const username = sessionStorage.getItem("username") || "User";
+
+    if (
+        loggedIn !== "true" ||
+        !["user", "client", "admin"].includes(userRole)
+    ) {
+        window.location.href = "login.html";
+        throw new Error("Please log in first.");
+    }
+
+    // 2. STORAGE HELPERS
+    function getStorage(key) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key) || "[]");
+            return Array.isArray(data) ? data : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveStorage(key, data) {
+        localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    function formatAmount(amount) {
+        const value = Number(amount);
+        return "₹" + (Number.isFinite(value) ? value : 0)
+            .toLocaleString("en-IN");
+    }
+
+    function getStatus(status) {
+        const value = String(status || "Pending");
+        const cssClass = value.toLowerCase() === "accepted"
+            ? "accepted"
+            : value.toLowerCase() === "rejected"
+                ? "rejected"
+                : "";
+
+        return `<span class="status ${cssClass}">${escapeHTML(value)}</span>`;
+    }
+
+    function getPaymentStatus(status) {
+        const paid = String(status || "").toLowerCase() === "paid";
+        return `<span class="status ${paid ? "paid" : ""}">
+            ${paid ? "Paid" : "Pending"}
+        </span>`;
+    }
+
+    // 3. LOAD DATA
+    const allUsers = getStorage("freelanceFlowUsers");
+    const registrations = getStorage("freelanceFlowRegistrations");
+    const postedProjects = getStorage("freelanceFlowProjects");
+    const acceptedProjects = getStorage("freelanceFlowClientProjects");
+    const applications = getStorage("freelanceFlowApplications");
+
+    const dashboard = document.getElementById("dashboardContent");
+
+    // Match projects using their ID.
+    function getProjectId(project) {
+        return String(project.id || project.projectId ||
+            project.projectID || "");
+    }
+
+    // 4. FIND THE CLIENT EMAIL FOR AN APPLICATION
+    function getApplicationClientEmail(application) {
+        const projectId = String(
+            application.projectId || application.projectID || ""
+        );
+
+        const relatedProject = [
+            ...postedProjects,
+            ...registrations
+        ].find(project => getProjectId(project) === projectId);
+
+        return String(
+            application.clientEmail ||
+            application.ownerEmail ||
+            application.projectClientEmail ||
+            relatedProject?.clientEmail ||
+            relatedProject?.ownerEmail ||
+            relatedProject?.email ||
+            ""
+        ).trim().toLowerCase();
+    }
+
+    // 5. COUNT PENDING REQUESTS FOR THIS CLIENT
+    function getPendingRequestCount() {
+        return applications.filter(application => {
+            const status = String(
+                application.applicationStatus ||
+                application.status ||
+                "Pending"
+            ).toLowerCase();
+
+            return getApplicationClientEmail(application) === userEmail &&
+                status === "pending";
+        }).length;
+    }
+
+    // 6. ROLE-BASED NAVIGATION
+    const requestsLink = document.getElementById("requestsLink");
+    const viewRequestsButton = document.getElementById("viewRequestsButton");
+    const postProjectButton = document.getElementById("postProjectButton");
+
+    if (userRole === "admin") {
+        requestsLink.style.display = "none";
+        viewRequestsButton.style.display = "none";
+        postProjectButton.style.display = "none";
+        document.getElementById("paymentLink").style.display = "none";
+        document.getElementById("paymentCard").style.display = "none";
+    } else {
+        document.getElementById("requestCount").textContent =
+            "(" + getPendingRequestCount() + ")";
+    }
+
+    // 7. ADMIN DASHBOARD
+    function displayAdminDashboard() {
+        document.getElementById("welcomeMessage").textContent =
+            "Welcome, Admin!";
+        document.getElementById("welcomeDescription").textContent =
+            "View and manage all registered users and projects.";
+        document.getElementById("roleLabel").textContent =
+            "ADMIN DASHBOARD";
+
+        const allProjects = [
+            ...registrations,
+            ...postedProjects,
+            ...acceptedProjects
+        ];
+
+        const userRows = allUsers.map((user, index) => `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${escapeHTML(user.name || user.username || "N/A")}</td>
+                <td>${escapeHTML(user.username || "N/A")}</td>
+                <td>${escapeHTML(user.email || "N/A")}</td>
+            </tr>
+        `).join("");
+
+        const projectRows = allProjects.map((project, index) => `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${escapeHTML(project.clientEmail || project.ownerEmail || project.email || "N/A")}</td>
+                <td>${escapeHTML(project.title || project.project_name || "N/A")}</td>
+                <td>${escapeHTML(project.clientName || "N/A")}</td>
+                <td>${escapeHTML(project.freelancerName || project.assignedTo || "N/A")}</td>
+                <td>${getStatus(project.projectStatus || project.project_status || project.status)}</td>
+                <td>${formatAmount(project.agreedAmount ?? project.budget ?? project.amount ?? 0)}</td>
+            </tr>
+        `).join("");
+
+        dashboard.innerHTML = `
+            <div class="summary">
+                <div class="summary-card">
+                    <p>Total Registered Users</p>
+                    <h2>${allUsers.length}</h2>
+                </div>
+                <div class="summary-card">
+                    <p>Total Projects</p>
+                    <h2>${allProjects.length}</h2>
+                </div>
+                <div class="summary-card">
+                    <p>Total Freelancer Requests</p>
+                    <h2>${applications.length}</h2>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>All Registered Users</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th><th>Full Name</th>
+                                <th>Username</th><th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${userRows || '<tr><td colspan="4">No users found.</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>All Projects</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th><th>Client Email</th>
+                                <th>Project Name</th><th>Client</th>
+                                <th>Freelancer</th><th>Status</th><th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${projectRows || '<tr><td colspan="7">No projects found.</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+
+                <a href="all_projects.html" class="dashboard-btn">
+                    Manage All Projects →
+                </a>
+            </div>
+        `;
+    }
+
+    // 8. CLIENT DASHBOARD
+    function displayUserDashboard() {
+        if (!userEmail) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        document.getElementById("welcomeMessage").textContent =
+            "Welcome, " + username + "!";
+        document.getElementById("welcomeDescription").textContent =
+            "Manage your projects and review freelancer applications.";
+        document.getElementById("roleLabel").textContent =
+            "CLIENT DASHBOARD";
+
+        const currentUser = allUsers.find(user =>
+            String(user.email || "").toLowerCase() === userEmail
+        );
+
+        // Show projects posted by this client, plus projects accepted by them.
+        const myProjects = [
+            ...registrations,
+            ...postedProjects,
+            ...acceptedProjects
+        ].filter(project => {
+            const owner = String(
+                project.clientEmail ||
+                project.ownerEmail ||
+                project.email ||
+                ""
+            ).trim().toLowerCase();
+
+            return owner === userEmail;
+        });
+
+        // Remove duplicate records using their IDs.
+        const uniqueProjects = [];
+        const seenIds = new Set();
+
+        myProjects.forEach((project, index) => {
+            const id = getProjectId(project) || (
+                (project.title || project.project_name || "project") +
+                "_" + index
+            );
+
+            if (!seenIds.has(id)) {
+                seenIds.add(id);
+                uniqueProjects.push(project);
+            }
+        });
+
+        const rejectedApplications = applications.filter(application => {
+            const status = String(
+                application.applicationStatus ||
+                application.status ||
+                ""
+            ).toLowerCase();
+
+            return getApplicationClientEmail(application) === userEmail &&
+                status === "rejected";
+        });
+
+        const personalDetails = `
+            <div class="card">
+                <h3>My Personal Details</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Full Name</th><th>Username</th><th>Email</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>${escapeHTML(currentUser?.name || username)}</td>
+                                <td>${escapeHTML(currentUser?.username || "N/A")}</td>
+                                <td>${escapeHTML(userEmail)}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+
+        const projectRows = uniqueProjects.map((project, index) => {
+            const title = project.title || project.project_name || "N/A";
+            const amount = project.agreedAmount ??
+                project.budget ?? project.amount ?? 0;
+            const status = project.projectStatus ||
+                project.project_status || project.status || "Open";
+            const freelancer = project.freelancerName ||
+                project.assignedFreelancerName ||
+                project.assignedTo || "Not assigned";
+
+            return `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${escapeHTML(title)}</td>
+                    <td>${escapeHTML(freelancer)}</td>
+                    <td>${getStatus(status)}</td>
+                    <td>${formatAmount(amount)}</td>
+                </tr>
+            `;
+        }).join("");
+
+        const rejectedRows = rejectedApplications.map((application, index) => `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${escapeHTML(application.projectName || application.title || "N/A")}</td>
+                <td>${escapeHTML(application.freelancerName || application.name || "N/A")}</td>
+                <td>${escapeHTML(application.freelancerEmail || application.email || "N/A")}</td>
+                <td><span class="status rejected">Rejected</span></td>
+                <td>${escapeHTML(application.appliedAt || application.applicationDate || "N/A")}</td>
+            </tr>
+        `).join("");
+
+        const paidCount = acceptedProjects.filter(project =>
+            String(project.clientEmail || project.ownerEmail || "")
+                .toLowerCase() === userEmail &&
+            String(project.paymentStatus || "").toLowerCase() === "paid"
+        ).length;
+
+        const acceptedForClient = acceptedProjects.filter(project =>
+            String(project.clientEmail || project.ownerEmail || "")
+                .toLowerCase() === userEmail
+        );
+
+        dashboard.innerHTML = personalDetails + `
+            <div class="summary">
+                <div class="summary-card">
+                    <p>My Projects</p>
+                    <h2>${uniqueProjects.length}</h2>
+                </div>
+                <div class="summary-card">
+                    <p>Accepted Projects</p>
+                    <h2>${acceptedForClient.length}</h2>
+                </div>
+                <div class="summary-card">
+                    <p>Paid Projects</p>
+                    <h2>${paidCount}</h2>
+                </div>
+                <div class="summary-card">
+                    <p>Rejected Requests</p>
+                    <h2>${rejectedApplications.length}</h2>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>My Projects</h3>
+                <p style="margin-bottom:18px;">
+                    Projects you have posted and freelancer applications you have accepted.
+                </p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th><th>Project Name</th>
+                                <th>Assigned Freelancer</th><th>Status</th><th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${projectRows || '<tr><td colspan="5" class="empty">No projects found.</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+                <a href="post-projects.html#postProject" class="dashboard-btn">
+                    Post a Project →
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Rejected Projects ❌</h3>
+                <p style="margin-bottom:18px;">
+                    Freelancer applications you rejected appear here.
+                </p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th><th>Project</th><th>Freelancer</th>
+                                <th>Freelancer Email</th><th>Status</th><th>Applied Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rejectedRows || '<tr><td colspan="6" class="empty">No rejected freelancer requests.</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    }
+
+    // 9. DISPLAY CORRECT DASHBOARD
+    if (userRole === "admin") {
+        displayAdminDashboard();
+    } else {
+        displayUserDashboard();
+    }
+
+    // 10. LOGOUT
+    function logout() {
+        sessionStorage.removeItem("loggedIn");
+        sessionStorage.removeItem("userRole");
+        sessionStorage.removeItem("username");
+        sessionStorage.removeItem("userEmail");
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

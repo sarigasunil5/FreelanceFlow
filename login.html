@@ -1,0 +1,700 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | FreelanceFlow</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f8f6ff;
+            color: #293451;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        .hero {
+            background: linear-gradient(120deg, #8065e8, #c49ae8, #f5a2a2);
+            color: white;
+            text-align: center;
+            padding: 35px 20px 55px;
+            border-radius: 0 0 35px 35px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-top: 12px;
+        }
+
+        .hero h4 {
+            margin-top: 15px;
+            letter-spacing: 2px;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background: white;
+            width: 90%;
+            margin: -30px auto 0;
+            padding: 20px;
+            border-radius: 40px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #554a83;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #805ce5;
+        }
+
+        /* LOGIN SECTION */
+
+        .login-container {
+            padding: 55px 20px 30px;
+        }
+
+        .login-card {
+            max-width: 650px;
+            margin: auto;
+            padding: 40px 50px;
+            background: white;
+            border-radius: 22px;
+            box-shadow: 0 10px 35px rgba(80,60,120,0.12);
+            border: 1px solid #eee8fa;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            font-size: 35px;
+            color: #293451;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin: 12px 0 25px;
+            color: #68738b;
+            font-size: 17px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #8065e8;
+            margin-bottom: 25px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            background: #e4e0ed;
+            flex: 1;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d8dce7;
+            border-radius: 9px;
+            font-size: 16px;
+            outline: none;
+            background: #fbfaff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #8065e8;
+            box-shadow: 0 0 6px rgba(128,101,232,0.2);
+        }
+
+        /* BUTTON */
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #8065e8, #a16ee5);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #6849cc;
+            transform: translateY(-2px);
+        }
+
+        /* MESSAGE */
+
+        .message {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .success {
+            display: block;
+            background: #eaf8ed;
+            color: #23733b;
+        }
+
+        .error {
+            display: block;
+            background: #ffeaea;
+            color: #c0392b;
+        }
+
+        /* SIGNUP */
+
+        .signup-text {
+            text-align: center;
+            font-size: 16px;
+            margin-top: 25px;
+        }
+
+        .signup-text a {
+            color: #805ce5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            color: #68738b;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 700px) {
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            nav {
+                gap: 18px;
+                border-radius: 20px;
+            }
+
+            .login-card {
+                padding: 30px 22px;
+            }
+
+            .login-card h2 {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="hero">
+
+        <h1>FreelanceFlow ✦</h1>
+
+        <p>Freelance Management System</p>
+
+        <h4>Your work. Your clients. Your flow.</h4>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="projects.html">Projects</a>
+
+        <a href="reg1.html">Register</a>
+
+        <a href="contact.html">Contact</a>
+
+        <a href="signup.html">Sign Up</a>
+
+        <a href="login.html" class="active">Login</a>
+
+    </nav>
+
+
+    <!-- LOGIN FORM -->
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Login to your FreelanceFlow account.
+            </p>
+
+            <div class="divider">✦</div>
+
+            <div id="message" class="message" role="status"></div>
+
+
+            <form id="loginForm">
+
+                <!-- LOGIN TYPE -->
+
+                <label for="loginType">Select Login Type</label>
+
+<select id="loginType" name="loginType" required>
+    <option value="">Choose Login Type</option>
+    <option value="user">User</option>
+    <option value="freelancer">Freelancer</option>
+    <option value="admin">Admin</option>
+</select>
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">Username / Email</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username or email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" class="login-btn">
+                    ↪ Login
+                </button>
+
+            </form>
+
+
+            <p class="signup-text">
+
+                Don't have an account?
+
+                <a href="signup.html">Sign Up</a>
+
+            </p>
+
+        </section>
+
+
+        <footer>
+
+            © 2026 FreelanceFlow. All rights reserved.
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // LOGIN FORM SUBMISSION
+
+        document.getElementById("loginForm").addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                const loginType = document.getElementById("loginType").value;
+
+                const username = document.getElementById("username").value.trim();
+
+                const password = document.getElementById("password").value;
+
+
+                // ADMIN LOGIN
+
+                if (loginType === "admin") {
+
+                    if (username === "admin" && password === "admin123") {
+
+                        sessionStorage.setItem("loggedIn", "true");
+
+                        sessionStorage.setItem("userRole", "admin");
+
+                        sessionStorage.setItem("username", "Admin");
+
+                        sessionStorage.setItem("userEmail", "");
+
+                        showMessage("Admin login successful!", "success");
+
+                        setTimeout(function() {
+
+                            window.location.href = "dashboard.html";
+
+                        }, 1000);
+
+                    } else {
+
+                        showMessage(
+                            "Invalid Admin username or password.",
+                            "error"
+                        );
+
+                    }
+
+                    return;
+
+                }
+
+
+                // USER LOGIN
+
+                if (loginType === "user") {
+
+                    // GET REGISTERED USERS
+
+                    const users = JSON.parse(
+                        localStorage.getItem("freelanceFlowUsers") || "[]"
+                    );
+
+
+                    // FIND REGISTERED USER
+
+                    const loggedUser = users.find(function(user) {
+
+                        return (
+
+                            (
+
+                                (user.username || "").toLowerCase() === username.toLowerCase()
+
+                                ||
+
+                                (user.email || "").toLowerCase() === username.toLowerCase()
+
+                            )
+
+                            &&
+
+                            user.password === password
+
+                            &&
+
+                            user.role === "user"
+
+                        );
+
+                    });
+
+
+                    if (loggedUser) {
+
+                        // SAVE LOGIN SESSION
+
+                        sessionStorage.setItem("loggedIn", "true");
+
+                        sessionStorage.setItem("userRole", "user");
+
+                        sessionStorage.setItem(
+                            "username",
+                            loggedUser.name || loggedUser.username
+                        );
+
+                        sessionStorage.setItem(
+                            "userEmail",
+                            loggedUser.email
+                        );
+
+
+                        showMessage(
+                            "Login successful! Welcome " +
+                            (loggedUser.name || loggedUser.username),
+                            "success"
+                        );
+
+
+                        // REDIRECT TO DASHBOARD
+
+                        setTimeout(function() {
+
+                            window.location.href = "dashboard.html";
+
+                        }, 1000);
+
+
+                    } else {
+
+                        showMessage(
+                            "Invalid username/email or password. Please check your details or sign up first.",
+                            "error"
+                        );
+
+                    }
+
+                    return;
+
+                }
+
+
+                showMessage("Please select a login type.", "error");
+
+            }
+
+        );
+
+
+        // DISPLAY MESSAGE
+
+        function showMessage(text, type) {
+
+            const message = document.getElementById("message");
+
+            message.textContent = text;
+
+            message.className = "message " + type;
+
+        }
+
+    </script>
+
+</body>
+</html>
+
+<script>
+
+// ========================================
+// FREELANCEFLOW - LOGIN JAVASCRIPT
+// ========================================
+
+document.getElementById("loginForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        // GET LOGIN DETAILS
+        const loginType = document.getElementById("loginType").value;
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+
+        // CHECK LOGIN TYPE
+        if (!loginType) {
+            showMessage("Please select a login type.", "error");
+            return;
+        }
+
+        // ========================================
+        // ADMIN LOGIN
+        // ========================================
+
+        if (loginType === "admin") {
+
+            if (username === "admin" && password === "admin123") {
+
+                sessionStorage.setItem("loggedIn", "true");
+                sessionStorage.setItem("userRole", "admin");
+                sessionStorage.setItem("username", "Admin");
+                sessionStorage.setItem("userEmail", "");
+
+                showMessage("Admin login successful!", "success");
+
+                setTimeout(function() {
+                    window.location.href = "dashboard.html";
+                }, 1000);
+
+            } else {
+
+                showMessage(
+                    "Invalid Admin username or password.",
+                    "error"
+                );
+
+            }
+
+            return;
+        }
+
+        // ========================================
+        // USER AND FREELANCER LOGIN
+        // ========================================
+
+        if (loginType === "user" || loginType === "freelancer") {
+
+            // GET REGISTERED ACCOUNTS
+            const users = JSON.parse(
+                localStorage.getItem("freelanceFlowUsers") || "[]"
+            );
+
+            // FIND ACCOUNT MATCHING LOGIN DETAILS AND ROLE
+            const loggedUser = users.find(function(user) {
+
+                return (
+
+                    (
+                        (user.username || "").toLowerCase() === username.toLowerCase() ||
+                        (user.email || "").toLowerCase() === username.toLowerCase()
+                    )
+
+                    && user.password === password
+
+                    && user.role === loginType
+
+                );
+
+            });
+
+            // CHECK WHETHER ACCOUNT EXISTS
+            if (loggedUser) {
+
+                // SAVE LOGIN SESSION
+                sessionStorage.setItem("loggedIn", "true");
+
+                sessionStorage.setItem("userRole", loggedUser.role);
+
+                sessionStorage.setItem(
+                    "username",
+                    loggedUser.name || loggedUser.username
+                );
+
+                sessionStorage.setItem(
+                    "userEmail",
+                    loggedUser.email
+                );
+
+                showMessage(
+                    "Login successful! Welcome " +
+                    (loggedUser.name || loggedUser.username),
+                    "success"
+                );
+
+                // REDIRECT BASED ON ROLE
+                setTimeout(function() {
+
+                    if (loggedUser.role === "user") {
+
+                        window.location.href = "dashboard.html";
+
+                    }
+
+                    else if (loggedUser.role === "freelancer") {
+
+                        window.location.href = "freelancer-dashboard.html";
+
+                    }
+
+                }, 1000);
+
+            } else {
+
+                showMessage(
+                    "Invalid username/email or password, or incorrect login type. Please check your details.",
+                    "error"
+                );
+
+            }
+
+            return;
+        }
+
+        showMessage("Invalid login type selected.", "error");
+
+    }
+);
+
+
+// ========================================
+// DISPLAY LOGIN MESSAGE
+// ========================================
+
+function showMessage(text, type) {
+
+    const message = document.getElementById("message");
+
+    message.textContent = text;
+
+    message.className = "message " + type;
+
+}
+
+</script>
+</body>
+</html>

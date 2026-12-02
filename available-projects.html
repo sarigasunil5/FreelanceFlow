@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceFlow | Available Projects</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f2fc;
+            color: #30294b;
+        }
+
+        header {
+            background: linear-gradient(120deg, #8065e8, #c49ae8, #f5a2a2);
+            color: white;
+            padding: 23px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-links a {
+            color: #7657d5;
+            background: white;
+            text-decoration: none;
+            padding: 10px 17px;
+            border-radius: 22px;
+            font-weight: bold;
+        }
+
+        .header-links a:hover {
+            background: #eee8ff;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .intro {
+            background: #f0eaff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 28px;
+        }
+
+        .intro h2,
+        .container > h2 {
+            color: #7657d5;
+        }
+
+        .intro p {
+            line-height: 1.7;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(60, 40, 100, 0.08);
+        }
+
+        .project-card h3 {
+            color: #7657d5;
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        .project-card p {
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .project-status {
+            display: inline-block;
+            background: #fff0d9;
+            color: #9a6415;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .apply-button {
+            width: 100%;
+            border: none;
+            border-radius: 25px;
+            padding: 12px;
+            margin-top: 15px;
+            background: linear-gradient(120deg, #8065e8, #a978e6);
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .apply-button:hover {
+            background: #6849cc;
+        }
+
+        .apply-button:disabled {
+            background: #aaa0c4;
+            cursor: not-allowed;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            color: #786c91;
+            grid-column: 1 / -1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #7657d5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #29243b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>FreelanceFlow ✦</h1>
+
+    <nav class="header-links">
+        <a href="freelancer-dashboard.html">Dashboard</a>
+        <a href="my-applications.html">My Applications</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <h2>Available Projects 📁</h2>
+
+        <p>
+            Explore projects posted by clients. Find work that matches
+            your interests and send a request with your proposed amount.
+        </p>
+
+        <p id="welcomeMessage">Welcome, Freelancer!</p>
+    </section>
+
+    <h2>Projects You Can Apply For</h2>
+
+    <div id="projectList" class="project-grid">
+        <div class="empty">Loading projects...</div>
+    </div>
+
+    <a href="freelancer-dashboard.html" class="back-link">
+        ← Back to Freelancer Dashboard
+    </a>
+
+</main>
+
+<footer>
+    <p>FreelanceFlow ✦</p>
+    <p>Your work. Your clients. Your flow.</p>
+    <p>© 2026 FreelanceFlow. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// =====================================
+// 1. CHECK FREELANCER LOGIN
+// =====================================
+
+const loggedIn = sessionStorage.getItem("loggedIn");
+const userRole = sessionStorage.getItem("userRole");
+
+const username =
+    sessionStorage.getItem("username") || "Freelancer";
+
+const userEmail = (
+    sessionStorage.getItem("userEmail") || ""
+).trim().toLowerCase();
+
+if (
+    loggedIn !== "true" ||
+    userRole !== "freelancer" ||
+    !userEmail
+) {
+    alert("Please login using a Freelancer account.");
+    window.location.href = "login.html";
+
+} else {
+
+    document.getElementById("welcomeMessage").textContent =
+        "Welcome, " + username + "!";
+
+    // =====================================
+    // 2. STORAGE HELPERS
+    // =====================================
+
+    function readStorage(key) {
+        try {
+            const data = JSON.parse(
+                localStorage.getItem(key) || "[]"
+            );
+
+            return Array.isArray(data) ? data : [];
+
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveStorage(key, data) {
+        localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    // =====================================
+    // 3. GET PROJECTS
+    // =====================================
+
+    function getAllClientProjects() {
+
+        const postedProjects =
+            readStorage("freelanceFlowProjects");
+
+        const oldProjects =
+            readStorage("freelanceFlowRegistrations");
+
+        const combined = [...postedProjects];
+
+        oldProjects.forEach(oldProject => {
+
+            const oldId = String(
+                oldProject.id ||
+                oldProject.projectId ||
+                oldProject.projectID ||
+                ""
+            );
+
+            const alreadyIncluded = combined.some(project => {
+
+                const existingId = String(
+                    project.id ||
+                    project.projectId ||
+                    project.projectID ||
+                    ""
+                );
+
+                return oldId && existingId === oldId;
+            });
+
+            if (!alreadyIncluded) {
+                combined.push(oldProject);
+            }
+        });
+
+        return combined;
+    }
+
+    // =====================================
+    // 4. PROJECT DETAILS HELPERS
+    // =====================================
+
+    function getProjectId(project, index) {
+
+        return String(
+            project.id ||
+            project.projectId ||
+            project.projectID ||
+            ("project_" + index)
+        );
+    }
+
+    function getProjectTitle(project) {
+
+        return (
+            project.title ||
+            project.project_name ||
+            project.projectName ||
+            "Untitled Project"
+        );
+    }
+
+    function getClientEmail(project) {
+
+        return String(
+            project.clientEmail ||
+            project.ownerEmail ||
+            project.email ||
+            ""
+        ).trim().toLowerCase();
+    }
+
+    function getApplications() {
+        return readStorage("freelanceFlowApplications");
+    }
+
+    // =====================================
+    // 5. CHECK EXISTING APPLICATION
+    // =====================================
+
+    function hasApplied(projectId) {
+
+        return getApplications().some(application => {
+
+            const status = String(
+                application.applicationStatus ||
+                application.status ||
+                "Pending"
+            ).toLowerCase();
+
+            const sameProject =
+                String(
+                    application.projectId ||
+                    application.projectID ||
+                    application.projectKey ||
+                    ""
+                ) === projectId;
+
+            const sameFreelancer =
+                String(application.freelancerEmail || "")
+                    .trim().toLowerCase() === userEmail;
+
+            // Rejected freelancers are allowed to apply again.
+            return (
+                sameProject &&
+                sameFreelancer &&
+                status !== "rejected"
+            );
+        });
+    }
+
+    // =====================================
+    // 6. DISPLAY AVAILABLE PROJECTS
+    // =====================================
+
+    function displayProjects() {
+
+        const projectList =
+            document.getElementById("projectList");
+
+        const projects = getAllClientProjects();
+
+        const availableProjects = projects
+            .map((project, index) => ({
+                project: project,
+                id: getProjectId(project, index)
+            }))
+            .filter(item => {
+
+                const project = item.project;
+
+                const status = String(
+                    project.status ||
+                    project.project_status ||
+                    project.projectStatus ||
+                    "Open"
+                ).toLowerCase();
+
+                return (
+                    status !== "completed" &&
+                    status !== "closed" &&
+                    getClientEmail(project) !== userEmail
+                );
+            });
+
+        if (availableProjects.length === 0) {
+
+            projectList.innerHTML = `
+                <div class="empty">
+                    <h2>No Available Projects Found</h2>
+                    <p>
+                        No client-posted projects are available right now.
+                        Please check again later.
+                    </p>
+                </div>
+            `;
+
+            return;
+        }
+
+        projectList.innerHTML = availableProjects.map(item => {
+
+            const project = item.project;
+            const applied = hasApplied(item.id);
+
+            const title = getProjectTitle(project);
+
+            const clientName =
+                project.clientName ||
+                project.name ||
+                "Not provided";
+
+            const budget =
+                project.budget ??
+                project.amount ??
+                "Not specified";
+
+            const description =
+                project.description ||
+                "No description provided.";
+
+            const skills =
+                project.skills ||
+                project.requiredSkills ||
+                "Not specified";
+
+            const status =
+                project.status ||
+                project.project_status ||
+                project.projectStatus ||
+                "Open";
+
+            return `
+                <div class="project-card">
+
+                    <h3>${escapeHTML(title)}</h3>
+
+                    <p>
+                        <strong>Client Name:</strong>
+                        ${escapeHTML(clientName)}
+                    </p>
+
+                    <p>
+                        <strong>Client Email:</strong>
+                        ${escapeHTML(getClientEmail(project) || "Not provided")}
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        ${escapeHTML(description)}
+                    </p>
+
+                    <p>
+                        <strong>Client's Budget:</strong>
+                        ₹${escapeHTML(budget)}
+                    </p>
+
+                    <p>
+                        <strong>Required Skills:</strong>
+                        ${escapeHTML(skills)}
+                    </p>
+
+                    <p>
+                        <strong>Project Status:</strong>
+                        <span class="project-status">
+                            ${escapeHTML(status)}
+                        </span>
+                    </p>
+
+                    <button
+                        class="apply-button"
+                        onclick="sendRequest('${encodeURIComponent(item.id)}')"
+                        ${applied ? "disabled" : ""}
+                    >
+                        ${applied ? "Request Already Sent ✓" : "Send Request →"}
+                    </button>
+
+                </div>
+            `;
+
+        }).join("");
+    }
+
+    // =====================================
+    // 7. SEND APPLICATION TO CLIENT
+    // =====================================
+
+    function sendRequest(encodedProjectId) {
+
+        const projectId =
+            decodeURIComponent(encodedProjectId);
+
+        const projects = getAllClientProjects();
+
+        const project = projects.find((item, index) =>
+            getProjectId(item, index) === projectId
+        );
+
+        if (!project) {
+            alert("Project not found. Please refresh the page.");
+            return;
+        }
+
+        const clientEmail = getClientEmail(project);
+
+        if (!clientEmail) {
+            alert("The client's email is missing from this project.");
+            return;
+        }
+
+        if (clientEmail === userEmail) {
+            alert("You cannot apply for your own project.");
+            return;
+        }
+
+        if (hasApplied(projectId)) {
+            alert("You have already applied for this project.");
+            return;
+        }
+
+        const title = getProjectTitle(project);
+
+        const confirmed = confirm(
+            "Do you want to apply for " + title + "?"
+        );
+
+        if (!confirmed) return;
+
+        // Ask for the freelancer's proposed amount.
+
+        const amountInput = prompt(
+            "Enter the amount you are requesting for this project (₹):"
+        );
+
+        if (amountInput === null) return;
+
+        const proposedAmount = Number(amountInput);
+
+        if (
+            amountInput.trim() === "" ||
+            !Number.isFinite(proposedAmount) ||
+            proposedAmount <= 0
+        ) {
+            alert(
+                "Please enter a valid proposed amount greater than ₹0."
+            );
+            return;
+        }
+
+        // Ask for the proposal message.
+
+        const proposal = prompt(
+            "Write a short message explaining why you want this project:"
+        );
+
+        if (proposal === null || !proposal.trim()) {
+            alert("Please enter a message before sending your request.");
+            return;
+        }
+
+        const applications = getApplications();
+
+        const applicationTime =
+            new Date().toLocaleString();
+
+        // Create the application with all required details.
+
+        const newApplication = {
+
+            id: "APP" + Date.now(),
+            applicationId: "APP" + Date.now(),
+
+            // Project details
+            projectId: projectId,
+            projectKey: projectId,
+            projectName: title,
+            projectDescription:
+                project.description || "",
+
+            // Client details
+            clientName:
+                project.clientName ||
+                project.name ||
+                "Client",
+
+            clientEmail: clientEmail,
+
+            // Freelancer details
+            freelancerName: username,
+            freelancerEmail: userEmail,
+
+            // Freelancer's requested amount
+            proposedAmount: proposedAmount,
+
+            // Freelancer's proposal message
+            proposal: proposal.trim(),
+
+            // Application status
+            applicationStatus: "Pending",
+            status: "Pending",
+
+            applicationDate: applicationTime,
+            appliedAt: applicationTime
+        };
+
+        // Save only in the applications storage.
+        // Do not add applications to the projects list.
+
+        applications.push(newApplication);
+
+        saveStorage(
+            "freelanceFlowApplications",
+            applications
+        );
+
+        alert(
+            "Your request has been sent successfully!\n\n" +
+            "Project: " + title + "\n" +
+            "Proposed Amount: ₹" + proposedAmount
+        );
+
+        displayProjects();
+    }
+
+    // Make function accessible to Apply buttons.
+    window.sendRequest = sendRequest;
+
+    // =====================================
+    // 8. INITIAL DISPLAY
+    // =====================================
+
+    displayProjects();
+
+}
+
+// =====================================
+// 9. LOGOUT
+// =====================================
+
+function logout() {
+
+    sessionStorage.clear();
+
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Projects | FreelanceFlow</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f2fc;
+            color: #292541;
+        }
+
+        header {
+            background: linear-gradient(120deg, #8065e8, #b18bea);
+            color: white;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 12px;
+            font-size: 32px;
+        }
+
+        header p {
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .container h2 {
+            color: #7659d9;
+            margin-bottom: 25px;
+        }
+
+        #projectList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            border-left: 5px solid #9474e8;
+        }
+
+        .project-card h3 {
+            color: #7659d9;
+            margin-top: 0;
+        }
+
+        .project-card p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .client {
+            font-weight: bold;
+            color: #292541 !important;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            color: #777;
+            grid-column: 1 / -1;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            background: #8065e8;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Explore Projects</h1>
+    <p>Discover opportunities and connect with clients.</p>
+</header>
+
+<div class="container">
+
+    <h2>Available Projects</h2>
+
+    <div id="projectList"></div>
+
+    <a href="index.html" class="back-btn">
+        ← Back to Home
+    </a>
+
+</div>
+
+<footer>
+    © 2026 FreelanceFlow. All Rights Reserved.
+</footer>
+
+<script>
+
+    // Retrieve saved projects
+    let projects = JSON.parse(
+        localStorage.getItem("freelanceProjects")
+    ) || [];
+
+    let projectList = document.getElementById("projectList");
+
+    if (projects.length === 0) {
+
+        projectList.innerHTML = `
+            <div class="empty">
+                <h2>Oops! No Projects Available.</h2>
+                <p>There are currently no projects posted by clients.</p>
+                <p>Please check again later!</p>
+            </div>
+        `;
+
+    } else {
+
+        projects.forEach(function(project) {
+
+            let card = document.createElement("div");
+            card.className = "project-card";
+
+            let heading = document.createElement("h3");
+            heading.textContent = project.projectName;
+
+            let client = document.createElement("p");
+            client.className = "client";
+            client.textContent = "Client: " + project.clientName;
+
+            let description = document.createElement("p");
+            description.textContent =
+                "Description: " + project.description;
+
+            card.appendChild(heading);
+            card.appendChild(client);
+            card.appendChild(description);
+
+            projectList.appendChild(card);
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>
